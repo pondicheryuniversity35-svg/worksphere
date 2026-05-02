@@ -1,0 +1,335 @@
+// Version: 1.0.0
+type ActionType__797815498 =
+  {
+    #approveLeave;
+    #assignRole;
+    #createEmployee;
+    #createReview;
+    #createReviewCycle;
+    #createTask;
+    #deleteDocument;
+    #deleteEmployee;
+    #deleteTask;
+    #finalizePayroll;
+    #generatePayroll;
+    #markAttendance;
+    #other : Text;
+    #rejectLeave;
+    #restoreBackup;
+    #submitLeave;
+    #updateEmployee;
+    #updatePassword;
+    #updatePin;
+    #updateReview;
+    #updateSettings;
+    #updateTask;
+    #uploadDocument
+  };
+type ActivityLogEntry__590643402 =
+  {
+    actionType : ActionType__797815498;
+    actorPrincipal : UserId__158757552;
+    description : Text;
+    id : Nat;
+    objectId : ?Text;
+    timestamp : Timestamp__301639476
+  };
+type AttendanceRecord__699091857 =
+  {
+    arrivalTime : ?Text;
+    date : DateText__762537557;
+    employeeId : EmployeeId__361059984;
+    id : Nat;
+    isLate : Bool;
+    notes : ?Text;
+    status : AttendanceStatus__1021638340
+  };
+type AttendanceStatus__1021638340 = {#absent; #halfDay; #leave; #present};
+type BenchRecord__216169593 =
+  {benchDate : Int; employeeId : EmployeeId__361059984; reason : ?Text};
+type CompetencyScore__94422832 = {name : Text; score : Nat};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DateText__762537557 = Text;
+type DepartmentId__726955711 = Nat;
+type Department__752247671 =
+  {
+    createdAt : Timestamp__301639476;
+    description : ?Text;
+    id : DepartmentId__726955711;
+    name : Text
+  };
+type DocumentCategory__283105366 =
+  {#certificate; #contract; #idProof; #other; #policy; #taxForm};
+type DocumentId__93735317 = Nat;
+type DocumentVersion__477558792 =
+  {
+    asset : ExternalBlob__671167343;
+    documentId : DocumentId__93735317;
+    uploadedAt : Timestamp__301639476;
+    uploadedBy : UserId__158757552;
+    version : Nat
+  };
+type Document__73001605 =
+  {
+    asset : ExternalBlob__671167343;
+    category : DocumentCategory__283105366;
+    description : Text;
+    employeeId : ?EmployeeId__361059984;
+    expiryDate : ?DateText__762537557;
+    id : DocumentId__93735317;
+    name : Text;
+    uploadedAt : Timestamp__301639476;
+    uploadedBy : UserId__158757552;
+    version : Nat
+  };
+type EmployeeId__361059984 = Nat;
+type EmployeeStatus__727395819 = {#active; #inactive};
+type Employee__808965025 =
+  {
+    address : Text;
+    bankAccount : Text;
+    department : Text;
+    designation : Text;
+    email : Text;
+    hireDate : DateText__762537557;
+    id : EmployeeId__361059984;
+    name : Text;
+    phone : Text;
+    profileImageAsset : ?ExternalBlob__671167343;
+    salary : Nat;
+    status : EmployeeStatus__727395819
+  };
+type ExternalBlob__671167343 = Blob;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type LeaveRequestId__665268947 = Nat;
+type LeaveRequest__796615821 =
+  {
+    appliedAt : Timestamp__301639476;
+    approvalNote : ?Text;
+    days : Nat;
+    employeeId : EmployeeId__361059984;
+    endDate : DateText__762537557;
+    id : LeaveRequestId__665268947;
+    leaveTypeId : LeaveTypeId__1066941111;
+    reason : Text;
+    startDate : DateText__762537557;
+    status : LeaveStatus__612864927
+  };
+type LeaveStatus__612864927 = {#approved; #pending; #rejected};
+type LeaveTypeId__1066941111 = Nat;
+type LeaveType__114510142 =
+  {annualQuota : Nat; id : LeaveTypeId__1066941111; name : Text};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MonthText__768624118 = Text;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PayrollId__572656377 = Nat;
+type PayrollRecord__556311547 =
+  {
+    employeeId : EmployeeId__361059984;
+    generatedAt : Timestamp__301639476;
+    grossSalary : Nat;
+    id : PayrollId__572656377;
+    month : MonthText__768624118;
+    netSalary : Nat;
+    status : PayrollStatus__483582428;
+    totalDeductions : Nat
+  };
+type PayrollStatus__483582428 = {#draft; #finalized};
+type PerformanceReviewId__219832602 = Nat;
+type PerformanceReview__152021225 =
+  {
+    competencyScores : [CompetencyScore__94422832];
+    createdAt : Timestamp__301639476;
+    cycleId : ReviewCycleId__219708550;
+    employeeId : EmployeeId__361059984;
+    feedback : Text;
+    id : PerformanceReviewId__219832602;
+    overallScore : Nat;
+    reviewerId : UserId__158757552;
+    status : ReviewStatus__491724465;
+    updatedAt : Timestamp__301639476
+  };
+type PinRecord__179025413 = {hashedPin : Blob; principal : UserId__158757552};
+type ReviewCycleId__219708550 = Nat;
+type ReviewCycle__653698161 =
+  {
+    endDate : DateText__762537557;
+    id : ReviewCycleId__219708550;
+    name : Text;
+    reviewType : ReviewType__1012636096;
+    startDate : DateText__762537557
+  };
+type ReviewStatus__491724465 = {#completed; #draft};
+type ReviewType__1012636096 = {#annual; #midYear; #probation; #quarterly};
+type SalaryStructure__295397691 =
+  {
+    base : Nat;
+    da : Nat;
+    employeeId : EmployeeId__361059984;
+    hra : Nat;
+    insuranceDeduction : Nat;
+    loanDeduction : Nat;
+    otherAllowances : Nat;
+    otherDeductions : Nat;
+    taxDeduction : Nat
+  };
+type TaskComment__577979512 =
+  {
+    content : Text;
+    id : Nat;
+    taskId : TaskId__401386965;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type TaskId__401386965 = Nat;
+type TaskPriority__185306992 = {#high; #low; #medium; #urgent};
+type TaskStatus__520503765 = {#done; #inProgress; #toDo};
+type Task__218109324 =
+  {
+    assigneeIds : [UserId__158757552];
+    completedAt : ?Timestamp__301639476;
+    completionNotes : ?Text;
+    createdAt : Timestamp__301639476;
+    deadline : ?DateText__762537557;
+    description : Text;
+    id : TaskId__401386965;
+    priority : TaskPriority__185306992;
+    status : TaskStatus__520503765;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type ViewerAccount__182049081 =
+  {
+    createdAt : Timestamp__301639476;
+    department : ?Text;
+    email : Text;
+    hashedPassword : Blob;
+    id : Text;
+    name : Text
+  };
+actor {
+  stable _CLEANUP_INTERVAL : Nat;
+  stable var _heartbeatTick : Nat;
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable activityLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActivityLogEntry__590643402]];
+      var elementIndex : Nat__490723111
+    };
+  stable attendance :
+    {
+      var root : Node__46230540<Nat, AttendanceRecord__699091857>;
+      var size : Nat__490723111
+    };
+  stable benchRecords :
+    {
+      var root : Node__46230540<EmployeeId__361059984, BenchRecord__216169593>;
+      var size : Nat__490723111
+    };
+  stable departments :
+    {
+      var root :
+        Node__46230540<DepartmentId__726955711, Department__752247671>;
+      var size : Nat__490723111
+    };
+  stable documentVersions :
+    {
+      var root : Node__46230540<Nat, DocumentVersion__477558792>;
+      var size : Nat__490723111
+    };
+  stable documents :
+    {
+      var root : Node__46230540<DocumentId__93735317, Document__73001605>;
+      var size : Nat__490723111
+    };
+  stable employees :
+    {
+      var root : Node__46230540<EmployeeId__361059984, Employee__808965025>;
+      var size : Nat__490723111
+    };
+  stable leaveRequests :
+    {
+      var root :
+        Node__46230540<LeaveRequestId__665268947, LeaveRequest__796615821>;
+      var size : Nat__490723111
+    };
+  stable leaveTypes :
+    {
+      var root : Node__46230540<LeaveTypeId__1066941111, LeaveType__114510142>;
+      var size : Nat__490723111
+    };
+  stable nextAttendanceId : {var value : Nat};
+  stable nextCommentId : {var value : Nat};
+  stable nextCycleId : {var value : Nat};
+  stable nextDepartmentId : {var value : Nat};
+  stable nextDocVersionId : {var value : Nat};
+  stable nextDocumentId : {var value : Nat};
+  stable nextEmployeeId : {var value : Nat};
+  stable nextLeaveRequestId : {var value : Nat};
+  stable nextLeaveTypeId : {var value : Nat};
+  stable nextLogId : {var value : Nat};
+  stable nextPayrollId : {var value : Nat};
+  stable nextReviewId : {var value : Nat};
+  stable nextTaskId : {var value : Nat};
+  stable payrollRecords :
+    {
+      var root :
+        Node__46230540<PayrollId__572656377, PayrollRecord__556311547>;
+      var size : Nat__490723111
+    };
+  stable performanceReviews :
+    {
+      var root :
+        Node__46230540<PerformanceReviewId__219832602,
+                        PerformanceReview__152021225>;
+      var size : Nat__490723111
+    };
+  stable pins :
+    {
+      var root : Node__46230540<UserId__158757552, PinRecord__179025413>;
+      var size : Nat__490723111
+    };
+  stable reviewCycles :
+    {
+      var root :
+        Node__46230540<ReviewCycleId__219708550, ReviewCycle__653698161>;
+      var size : Nat__490723111
+    };
+  stable salaryStructures :
+    {
+      var root :
+        Node__46230540<EmployeeId__361059984, SalaryStructure__295397691>;
+      var size : Nat__490723111
+    };
+  stable taskComments :
+    {
+      var root : Node__46230540<Nat, TaskComment__577979512>;
+      var size : Nat__490723111
+    };
+  stable tasks :
+    {
+      var root : Node__46230540<TaskId__401386965, Task__218109324>;
+      var size : Nat__490723111
+    };
+  stable viewers :
+    {
+      var root : Node__46230540<Text, ViewerAccount__182049081>;
+      var size : Nat__490723111
+    }
+};

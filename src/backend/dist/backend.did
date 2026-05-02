@@ -1,0 +1,553 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type ViewerInfo = 
+ record {
+   department: opt text;
+   email: text;
+   id: text;
+   name: text;
+ };
+type ViewerAccountInput = 
+ record {
+   email: text;
+   hashedPassword: blob;
+   id: text;
+   name: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TaskStatus = 
+ variant {
+   done;
+   inProgress;
+   toDo;
+ };
+type TaskPriority = 
+ variant {
+   high;
+   low;
+   medium;
+   urgent;
+ };
+type TaskInput = 
+ record {
+   assigneeIds: vec UserId;
+   deadline: opt DateText;
+   description: text;
+   priority: TaskPriority;
+   status: TaskStatus;
+   title: text;
+ };
+type TaskId = nat;
+type TaskCommentInput = 
+ record {
+   content: text;
+   taskId: TaskId;
+ };
+type TaskComment = 
+ record {
+   content: text;
+   id: nat;
+   taskId: TaskId;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type Task = 
+ record {
+   assigneeIds: vec UserId;
+   completedAt: opt Timestamp;
+   completionNotes: opt text;
+   createdAt: Timestamp;
+   deadline: opt DateText;
+   description: text;
+   id: TaskId;
+   priority: TaskPriority;
+   status: TaskStatus;
+   title: text;
+ };
+type SalaryStructure = 
+ record {
+   base: nat;
+   da: nat;
+   employeeId: EmployeeId;
+   hra: nat;
+   insuranceDeduction: nat;
+   loanDeduction: nat;
+   otherAllowances: nat;
+   otherDeductions: nat;
+   taxDeduction: nat;
+ };
+type ReviewType = 
+ variant {
+   annual;
+   midYear;
+   probation;
+   quarterly;
+ };
+type ReviewStatus = 
+ variant {
+   completed;
+   draft;
+ };
+type ReviewCycleInput = 
+ record {
+   endDate: DateText;
+   name: text;
+   reviewType: ReviewType;
+   startDate: DateText;
+ };
+type ReviewCycleId = nat;
+type ReviewCycle = 
+ record {
+   endDate: DateText;
+   id: ReviewCycleId;
+   name: text;
+   reviewType: ReviewType;
+   startDate: DateText;
+ };
+type PerformanceReviewInput = 
+ record {
+   competencyScores: vec CompetencyScore;
+   cycleId: ReviewCycleId;
+   employeeId: EmployeeId;
+   feedback: text;
+   overallScore: nat;
+   status: ReviewStatus;
+ };
+type PerformanceReviewId = nat;
+type PerformanceReview = 
+ record {
+   competencyScores: vec CompetencyScore;
+   createdAt: Timestamp;
+   cycleId: ReviewCycleId;
+   employeeId: EmployeeId;
+   feedback: text;
+   id: PerformanceReviewId;
+   overallScore: nat;
+   reviewerId: UserId;
+   status: ReviewStatus;
+   updatedAt: Timestamp;
+ };
+type PayslipDetail = 
+ record {
+   department: text;
+   designation: text;
+   employeeName: text;
+   "record": PayrollRecord;
+   structure: SalaryStructure;
+ };
+type PayrollStatus = 
+ variant {
+   draft;
+   finalized;
+ };
+type PayrollRecord = 
+ record {
+   employeeId: EmployeeId;
+   generatedAt: Timestamp;
+   grossSalary: nat;
+   id: PayrollId;
+   month: MonthText;
+   netSalary: nat;
+   status: PayrollStatus;
+   totalDeductions: nat;
+ };
+type PayrollId = nat;
+type OpResult = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type MonthlySummary = 
+ record {
+   absentCount: nat;
+   attendancePercent: nat;
+   employeeId: EmployeeId;
+   halfDayCount: nat;
+   leaveCount: nat;
+   month: MonthText;
+   presentCount: nat;
+ };
+type MonthText = text;
+type LeaveTypeId = nat;
+type LeaveType = 
+ record {
+   annualQuota: nat;
+   id: LeaveTypeId;
+   name: text;
+ };
+type LeaveStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type LeaveRequestInput = 
+ record {
+   days: nat;
+   employeeId: EmployeeId;
+   endDate: DateText;
+   leaveTypeId: LeaveTypeId;
+   reason: text;
+   startDate: DateText;
+ };
+type LeaveRequestId = nat;
+type LeaveRequest = 
+ record {
+   appliedAt: Timestamp;
+   approvalNote: opt text;
+   days: nat;
+   employeeId: EmployeeId;
+   endDate: DateText;
+   id: LeaveRequestId;
+   leaveTypeId: LeaveTypeId;
+   reason: text;
+   startDate: DateText;
+   status: LeaveStatus;
+ };
+type LeaveBalance = 
+ record {
+   annualQuota: nat;
+   employeeId: EmployeeId;
+   leaveTypeId: LeaveTypeId;
+   leaveTypeName: text;
+   remainingDays: nat;
+   usedDays: nat;
+ };
+type ExternalBlob = blob;
+type EmployeeStatus = 
+ variant {
+   active;
+   inactive;
+ };
+type EmployeePublicInfo = 
+ record {
+   department: text;
+   id: EmployeeId;
+   isBenched: bool;
+   name: text;
+   status: EmployeeStatus;
+ };
+type EmployeeInput = 
+ record {
+   address: text;
+   bankAccount: text;
+   department: text;
+   designation: text;
+   email: text;
+   hireDate: DateText;
+   name: text;
+   phone: text;
+   profileImageAsset: opt ExternalBlob;
+   salary: nat;
+   status: EmployeeStatus;
+ };
+type EmployeeId = nat;
+type EmployeeFilter = 
+ record {
+   department: opt text;
+   email: opt text;
+   includeBenched: bool;
+   name: opt text;
+   status: opt EmployeeStatus;
+ };
+type Employee = 
+ record {
+   address: text;
+   bankAccount: text;
+   department: text;
+   designation: text;
+   email: text;
+   hireDate: DateText;
+   id: EmployeeId;
+   name: text;
+   phone: text;
+   profileImageAsset: opt ExternalBlob;
+   salary: nat;
+   status: EmployeeStatus;
+ };
+type DocumentVersion = 
+ record {
+   asset: ExternalBlob;
+   documentId: DocumentId;
+   uploadedAt: Timestamp;
+   uploadedBy: UserId;
+   version: nat;
+ };
+type DocumentInput = 
+ record {
+   asset: ExternalBlob;
+   category: DocumentCategory;
+   description: text;
+   employeeId: opt EmployeeId;
+   expiryDate: opt DateText;
+   name: text;
+ };
+type DocumentId = nat;
+type DocumentCategory = 
+ variant {
+   certificate;
+   contract;
+   idProof;
+   other;
+   policy;
+   taxForm;
+ };
+type Document = 
+ record {
+   asset: ExternalBlob;
+   category: DocumentCategory;
+   description: text;
+   employeeId: opt EmployeeId;
+   expiryDate: opt DateText;
+   id: DocumentId;
+   name: text;
+   uploadedAt: Timestamp;
+   uploadedBy: UserId;
+   version: nat;
+ };
+type DepartmentInput = 
+ record {
+   description: opt text;
+   name: text;
+ };
+type DepartmentId = nat;
+type Department = 
+ record {
+   createdAt: Timestamp;
+   description: opt text;
+   id: DepartmentId;
+   name: text;
+ };
+type DateText = text;
+type DashboardStats = 
+ record {
+   activeEmployees: nat;
+   attendanceRateToday: nat;
+   expiringDocumentsCount: nat;
+   inactiveEmployees: nat;
+   leavesThisMonth: nat;
+   overdueTasksCount: nat;
+   pendingPayrollCount: nat;
+   totalDepartments: nat;
+   totalEmployees: nat;
+ };
+type CompetencyScore = 
+ record {
+   name: text;
+   score: nat;
+ };
+type BenchRecord = 
+ record {
+   benchDate: int;
+   employeeId: EmployeeId;
+   reason: opt text;
+ };
+type BackupData = 
+ record {
+   exportedAt: Timestamp;
+   payload: text;
+   version: text;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   halfDay;
+   leave;
+   present;
+ };
+type AttendanceRecord = 
+ record {
+   arrivalTime: opt text;
+   date: DateText;
+   employeeId: EmployeeId;
+   id: nat;
+   isLate: bool;
+   notes: opt text;
+   status: AttendanceStatus;
+ };
+type AttendanceInput = 
+ record {
+   arrivalTime: opt text;
+   date: DateText;
+   employeeId: EmployeeId;
+   notes: opt text;
+   status: AttendanceStatus;
+ };
+type ActivityLogFilter = 
+ record {
+   actionType: opt ActionType;
+   actorPrincipal: opt UserId;
+   fromTimestamp: opt Timestamp;
+   toTimestamp: opt Timestamp;
+ };
+type ActivityLogEntry = 
+ record {
+   actionType: ActionType;
+   actorPrincipal: UserId;
+   description: text;
+   id: nat;
+   objectId: opt text;
+   timestamp: Timestamp;
+ };
+type ActionType = 
+ variant {
+   approveLeave;
+   assignRole;
+   createEmployee;
+   createReview;
+   createReviewCycle;
+   createTask;
+   deleteDocument;
+   deleteEmployee;
+   deleteTask;
+   finalizePayroll;
+   generatePayroll;
+   markAttendance;
+   other: text;
+   rejectLeave;
+   restoreBackup;
+   submitLeave;
+   updateEmployee;
+   updatePassword;
+   updatePin;
+   updateReview;
+   updateSettings;
+   updateTask;
+   uploadDocument;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addTaskComment: (input: TaskCommentInput) -> (nat);
+  approveLeaveRequest: (requestId: LeaveRequestId, note: opt text) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  assignViewerDepartment: (viewerId: text, department: opt text) ->
+   (OpResult);
+  authenticateViewer: (email: text, hashedPassword: blob) ->
+   (opt ViewerInfo) query;
+  benchEmployee: (id: EmployeeId, reason: opt text) -> (OpResult);
+  bulkImportEmployees: (inputs: vec EmployeeInput) -> (nat);
+  cleanupBenchedEmployees: () -> (nat);
+  createDepartment: (input: DepartmentInput) -> (OpResult);
+  createEmployee: (input: EmployeeInput) -> (EmployeeId);
+  createLeaveType: (name: text, annualQuota: nat) -> (LeaveTypeId);
+  createPerformanceReview: (input: PerformanceReviewInput) ->
+   (PerformanceReviewId);
+  createReviewCycle: (input: ReviewCycleInput) -> (ReviewCycleId);
+  createTask: (input: TaskInput) -> (TaskId);
+  deleteDepartment: (id: DepartmentId) -> (OpResult);
+  deleteDocument: (id: DocumentId) -> (bool);
+  deleteEmployee: (id: EmployeeId) -> (bool);
+  deleteTask: (id: TaskId) -> (bool);
+  deleteViewerAccount: (viewerId: text) -> (OpResult);
+  exportAttendance: () -> (vec AttendanceRecord) query;
+  exportBackup: () -> (BackupData) query;
+  exportDocuments: () -> (vec Document) query;
+  exportLeaveRequests: () -> (vec LeaveRequest) query;
+  exportPayroll: () -> (vec PayrollRecord) query;
+  exportPerformanceReviews: () -> (vec PerformanceReview) query;
+  exportTasks: () -> (vec Task) query;
+  finalizePayrollMonth: (month: MonthText) -> (nat);
+  generateMonthlyPayroll: (month: MonthText) -> (nat);
+  getAttendanceByDate: (date: DateText) -> (vec AttendanceRecord) query;
+  getAttendanceByDateRange: (employeeId: EmployeeId, fromDate: DateText,
+   toDate: DateText) -> (vec AttendanceRecord) query;
+  getAttendanceByEmployee: (employeeId: EmployeeId) ->
+   (vec AttendanceRecord) query;
+  getAttendanceMonthlySummary: (employeeId: EmployeeId, month: MonthText) ->
+   (MonthlySummary) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCompanyWideDocuments: () -> (vec Document) query;
+  getDashboardStats: (today: DateText, thisMonth: MonthText) ->
+   (DashboardStats) query;
+  getDepartment: (id: DepartmentId) -> (opt Department) query;
+  getDepartmentEmployeeCounts: () -> (vec record {
+                                            DepartmentId;
+                                            nat;
+                                          }) query;
+  getDocumentVersions: (documentId: DocumentId) ->
+   (vec DocumentVersion) query;
+  getDocumentsByCategory: (category: DocumentCategory) ->
+   (vec Document) query;
+  getDocumentsByEmployee: (employeeId: EmployeeId) -> (vec Document) query;
+  getEmployee: (id: EmployeeId) -> (opt Employee) query;
+  getExpiringSoonDocuments: (today: DateText, withinDays: nat) ->
+   (vec Document) query;
+  getLeaveBalance: (employeeId: EmployeeId) -> (vec LeaveBalance) query;
+  getLeaveRequestsByEmployee: (employeeId: EmployeeId) ->
+   (vec LeaveRequest) query;
+  getOverdueTasks: (today: DateText) -> (vec Task) query;
+  getPayrollByMonth: (month: MonthText) -> (vec PayrollRecord) query;
+  getPayslip: (employeeId: EmployeeId, month: MonthText) ->
+   (opt PayslipDetail) query;
+  getPendingLeaveRequests: () -> (vec LeaveRequest) query;
+  getReviewsByCycle: (cycleId: ReviewCycleId) ->
+   (vec PerformanceReview) query;
+  getReviewsByEmployee: (employeeId: EmployeeId) ->
+   (vec PerformanceReview) query;
+  getSalaryHistory: (employeeId: EmployeeId) -> (vec PayrollRecord) query;
+  getSalaryStructure: (employeeId: EmployeeId) -> (opt SalaryStructure) query;
+  getTask: (id: TaskId) -> (opt Task) query;
+  getTaskComments: (taskId: TaskId) -> (vec TaskComment) query;
+  getTasksByAssignee: (userId: UserId) -> (vec Task) query;
+  getTasksByStatus: (status: TaskStatus) -> (vec Task) query;
+  getViewersByDepartment: (departmentId: text) -> (vec ViewerInfo) query;
+  importBackup: (backup: BackupData) -> (bool);
+  isCallerAdmin: () -> (bool) query;
+  listBenchedEmployees: () -> (vec record {
+                                     Employee;
+                                     BenchRecord;
+                                   }) query;
+  listBenchedEmployeesPublic: () -> (vec EmployeePublicInfo) query;
+  listDepartments: () -> (vec Department) query;
+  listEmployees: () -> (vec Employee) query;
+  listLeaveTypes: () -> (vec LeaveType) query;
+  listReviewCycles: () -> (vec ReviewCycle) query;
+  listTasks: () -> (vec Task) query;
+  listViewerAccounts: () -> (vec ViewerInfo) query;
+  markAttendance: (input: AttendanceInput) -> (nat);
+  queryActivityLog: (filter: ActivityLogFilter) ->
+   (vec ActivityLogEntry) query;
+  rejectLeaveRequest: (requestId: LeaveRequestId, note: opt text) -> (bool);
+  restoreEmployee: (id: EmployeeId) -> (bool);
+  savePin: (hashedPin: blob) -> ();
+  saveSalaryStructure: (s: SalaryStructure) -> ();
+  searchEmployees: (filter: EmployeeFilter) -> (vec Employee) query;
+  submitLeaveRequest: (input: LeaveRequestInput) -> (LeaveRequestId);
+  updateDepartment: (id: DepartmentId, input: DepartmentInput) -> (OpResult);
+  updateEmployee: (id: EmployeeId, input: EmployeeInput) -> (bool);
+  updatePerformanceReview: (id: PerformanceReviewId, input:
+   PerformanceReviewInput) -> (bool);
+  updateTask: (id: TaskId, input: TaskInput) -> (bool);
+  updateTaskStatus: (id: TaskId, status: TaskStatus, completionNotes:
+   opt text) -> (bool);
+  uploadDocument: (input: DocumentInput) -> (DocumentId);
+  upsertViewerAccount: (input: ViewerAccountInput) -> (OpResult);
+  verifyPin: (hashedPin: blob) -> (bool) query;
+}

@@ -1,0 +1,34 @@
+{
+  "overview": "WorkSphere is a premium, full-featured HR and Employee Management system with 8 integrated modules. It runs entirely offline with all data stored securely. Admin users have full control over employees, payroll, tasks, documents, and more — while Viewer users get read-only access. Built with enterprise-grade security, multi-language support, and a stunning glassmorphism SaaS interface.",
+  "features": [
+    "Role-based access control (Admin/Viewer)",
+    "Employee Management with bulk CSV import",
+    "Attendance tracking with calendar view",
+    "Leave request and approval workflow",
+    "Payroll processing with PDF payslips",
+    "Performance reviews and ratings",
+    "Kanban task management with drag-and-drop",
+    "Document management with categorization",
+    "Dashboard with live stats and charts",
+    "Multi-language support (EN/HI/TA/FR/ES)",
+    "Dark/light mode",
+    "Activity audit logs",
+    "Encrypted backup and restore",
+    "Session timeout and login lockout",
+    "Offline-first with secure local data storage"
+  ],
+  "category": "productivity",
+  "tags": [
+    "hr",
+    "employee-management",
+    "payroll",
+    "attendance",
+    "task-management",
+    "offline-first",
+    "role-based-access",
+    "security",
+    "dashboard",
+    "multi-language"
+  ],
+  "last_updated": "2026-05-01T20:44:29.237Z"
+}
